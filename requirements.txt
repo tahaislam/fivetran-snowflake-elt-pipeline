@@ -1,0 +1,11 @@
+# This file lists the Python dependencies for the project.
+# It can be installed using: pip install -r requirements.txt
+
+# Python packages for data ingestion scripts
+pandas
+requests
+snowflake-connector-python[pandas]
+snowflake-sqlalchemy
+
+# dbt package for Snowflake
+dbt-snowflake

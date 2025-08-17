@@ -1,0 +1,30 @@
+# This is the name of your project. It must match the profile name in your profiles.yml file.
+name: 'snowflake_elt_pipeline'
+version: '1.0.0'
+config-version: 2
+
+# This is the profile dbt will use for this project
+profile: 'snowflake_elt_pipeline'
+
+# These are the paths where dbt will look for different types of files.
+# You generally don't need to change these.
+model-paths: ["models"]
+analysis-paths: ["analyses"]
+test-paths: ["tests"]
+seed-paths: ["seeds"]
+macro-paths: ["macros"]
+snapshot-paths: ["snapshots"]
+
+clean-targets:         # directories to be removed by `dbt clean`
+  - "target"
+  - "dbt_packages"
+
+models:
+  snowflake_elt_pipeline:
+    # Applies to all models in the project
+    staging:
+      +schema: STAGING
+      +materialized: view
+    marts:
+      +schema: ANALYTICS
+      +materialized: table

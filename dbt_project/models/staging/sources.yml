@@ -1,0 +1,38 @@
+version: 2
+
+sources:
+  - name: github
+    description: "Raw data from the GitHub API, loaded by Fivetran."
+    database: PROJECT_DB
+    schema: RAW_FIVETRAN_GITHUB
+    tables:
+      - name: issue
+        description: "Each record represents a single GitHub issue."
+      - name: pull_request
+        description: "Each record represents a single GitHub pull request."
+
+  - name: google_sheets
+    description: "Raw data from Google Sheets, loaded by Fivetran."
+    database: PROJECT_DB
+    schema: RAW_FIVETRAN_GOOGLE_SHEETS
+    tables:
+      - name: mock_sales_data
+        description: "Mock sales data containing orders, products, and amounts."
+
+  - name: jsonplaceholder
+    description: "Raw data from the JSONPlaceholder API, loaded by a custom Python script."
+    database: PROJECT_DB
+    schema: RAW_PYTHON_JSONPLACEHOLDER
+    tables:
+      - name: jsonplaceholder_users
+        description: "User data from the public API."
+      - name: jsonplaceholder_users_parquet
+        description: "User data from the public API, loaded via the advanced PUT/COPY script."
+
+  - name: nyc_taxi
+    description: "Raw data from the NYC Taxi API, loaded by a custom Python script."
+    database: PROJECT_DB
+    schema: RAW_PYTHON_NYC_TAXI
+    tables:
+      - name: yellow_tripdata_2024_01
+        description: "Yellow taxi trip records for January 2024."

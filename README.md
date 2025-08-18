@@ -38,27 +38,25 @@ graph TD
         F["Custom Python Scripts"];
     end
 
-    subgraph "Snowflake: PROJECT_DB"
-        subgraph "Bronze Layer (Raw Data)"
-            G[RAW_FIVETRAN_GOOGLE_SHEETS];
-            H[RAW_FIVETRAN_GITHUB];
-            I[RAW_PYTHON_JSONPLACEHOLDER];
-            J[RAW_PYTHON_NYC_TAXI];
-        end
+    subgraph "Snowflake: PROJECT_DB (Bronze Layer)"
+        G[RAW_FIVETRAN_GOOGLE_SHEETS];
+        H[RAW_FIVETRAN_GITHUB];
+        I[RAW_PYTHON_JSONPLACEHOLDER];
+        J[RAW_PYTHON_NYC_TAXI];
+    end
 
-        subgraph "Transformation Workflows"
-            T1["dbt Local Development"];
-            T2["Snowflake Native Automation"];
-        end
+    subgraph "Transformation Workflows"
+        T1["dbt Local Development"];
+        T2["Snowflake Native Automation"];
+    end
 
-        subgraph "Silver Layer (Staging)"
-            K["STAGING Schema (dbt Views)"];
-        end
-
-        subgraph "Gold Layer (Analytics)"
-            L["ANALYTICS Schema (dbt Tables)"];
-            M[ANALYTICS.FCT_DAILY_SALES_AUTOMATED];
-        end
+    subgraph "Snowflake: PROJECT_DB (Silver & Gold Layers)"
+        K[STAGING Schema];
+        L[ANALYTICS Schema];
+    end
+    
+    subgraph "Analysis"
+        AnalysisTool[BI Tool e.g., Power BI]
     end
 
     A --> E --> G;
@@ -66,15 +64,10 @@ graph TD
     C --> F --> I;
     D --> F --> J;
 
-    G --> T1;
-    H --> T1;
-    I --> T1;
-    J --> T1;
-
-    T1 --> K;
-    K --> L;
-
-    G --> T2 --> M;
+    G & H & I & J --> T1 --> K --> L;
+    G --> T2 --> L;
+    
+    L --> AnalysisTool;
 ```
 
 ## 📂 Final Project Structure
@@ -123,13 +116,13 @@ Clone the repository and set up the Python environment.
 
 ```bash
 # Clone the repository
-git clone [https://github.com/](https://github.com/)[Your-Username]/[Your-Repo-Name].git
-cd [Your-Repo-Name]
+git clone https://github.com/tahaislam/snowflake-elt-pipeline
+cd snowflake-elt-pipeline
 
 # Create and activate a Python virtual environment
 python -m venv venv
-source venv/bin/activate # On macOS/Linux
-# venv\Scripts\activate  # On Windows
+# source venv/bin/activate # On macOS/Linux
+venv\Scripts\activate  # On Windows
 
 # Install required dependencies
 pip install -r requirements.txt
@@ -151,7 +144,7 @@ bash run_setup.sh
 
 ### 4. Fivetran Setup
 
-1. Set up a Destination in Fivetran pointing to your PROJECT_DB in Snowflake, using the `FIVETRAN_SERVICE_USER` credentials.
+1. Set up a Destination in Fivetran pointing to your `PROJECT_DB` in Snowflake, using the `FIVETRAN_SERVICE_USER` credentials.
 2. Create a Google Sheets Connector and set its destination schema to `RAW_FIVETRAN_GOOGLE_SHEETS`.
 3. Create a GitHub Connector and set its destination schema to `RAW_FIVETRAN_GITHUB`.
 4. Run the initial sync for both connectors.
